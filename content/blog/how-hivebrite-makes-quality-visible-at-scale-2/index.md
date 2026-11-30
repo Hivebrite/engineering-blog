@@ -67,7 +67,7 @@ Democratising test creation does not mean democratising inconsistency. Before sc
 
 We have applied the same principle to code review. A Claude-based pull request review bot follows a version-controlled rubric, ranking each finding by severity, from **Blocker** to **Nit**.
 
-Making that rubric explicit matters. An automated reviewer that treats every observation as critical quickly becomes noise. Because the criteria live in version control, we can evolve them like any other engineering standard: transparently, collaboratively and with a shared view of what should actually block delivery.
+Making that rubric explicit matters. An automated reviewer that treats every observation as critical quickly becomes noise. Because the review criteria are stored in our code repositories, changing them goes through a pull request like any other code change: anyone can propose an update, the team reviews it, and we keep a history of what changed and why. That gives everyone a shared view of what should actually block delivery.
 
 ## When more automation becomes a Quality problem
 
