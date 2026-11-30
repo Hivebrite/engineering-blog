@@ -61,9 +61,11 @@ Our QA Analysts became more comfortable not only using these capabilities, but a
 
 If a developer introduces a new happy path, they should be able to provide the automated evidence for it without waiting for QA to translate the implementation into a separate test later. QA can then focus more of its effort where its perspective adds the most value: risk, ambiguity, edge cases, exploratory testing, accessibility and the gaps nobody else has noticed yet.
 
-None of this works without what platform teams often call a **paved road**: shared foundations that make the right way the easy way. Shared helpers, stable test architecture, review conventions and reliable CI matter even more when many more people — and now AI agents — can create tests.
+None of this works without what platform teams often call a **paved road**: shared foundations that make the right way the easy way. They matter even more when many more people — and now AI agents — can create tests.
 
-We have applied the same principle to code review. A Claude-based pull request review bot follows a version-controlled `review.md` rubric, classifying feedback as **Blocker**, **Consider** or **Nit**.
+Democratising test creation does not mean democratising inconsistency. Before scaling contributions, we needed to establish the foundations: shared test architecture, explicit contribution rules, code ownership, automated checks and review standards. AI could then amplify those practices rather than bypass them.
+
+We have applied the same principle to code review. A Claude-based pull request review bot follows a version-controlled rubric, ranking each finding by severity, from **Blocker** to **Nit**.
 
 Making that rubric explicit matters. An automated reviewer that treats every observation as critical quickly becomes noise. Because the criteria live in version control, we can evolve them like any other engineering standard: transparently, collaboratively and with a shared view of what should actually block delivery.
 
@@ -152,7 +154,7 @@ One principle has become especially useful:
 
 If the current product does not yet behave the way we have decided it should, we do not weaken the specification to match the implementation. The rule describes the desired behaviour and remains explicitly pending until implementation and proof catch up.
 
-We also avoid turning defects into specifications. **A failure is only a rule when the input is wrong. A failure on valid input is a bug.**
+We also avoid turning defects into specifications. **An expected rejection can be a product rule. An unintended failure is a bug. We specify the intended behaviour, not the defects of the current implementation.**
 
 ## Spec Gate: connecting promises to evidence
 
@@ -165,6 +167,8 @@ This is where **Spec Gate**, built by our Developer Efficiency & Architecture te
 That keeps the behavioural contract independent from how we choose to validate it. A rule might be proven by a request test today and by a browser integration test tomorrow without changing the product promise itself.
 
 Rules that require automated proof are marked accordingly. Today, if a required rule has no accepted evidence, **the Spec Gate CI check fails unless that rule is explicitly declared as pending**. Missing proof is no longer something we have to discover manually after the fact. It becomes part of the delivery signal.
+
+Traceability is not a guarantee of correctness. Spec Gate makes missing evidence visible, but the relevance and correctness of that evidence still depend on sound test design and review. A test can cite the right rule and still assert the wrong outcome, as our logout test did, and only running that evidence tells us whether the promise holds today.
 
 Delivery, however, is rarely binary. A behaviour may be decided but not fully implemented, hidden behind a feature flag, blocked by a known bug, or best tested in another repository. Spec Gate makes those situations explicit:
 
@@ -192,7 +196,7 @@ But if it matters to customers and nobody agrees on the expected outcome, the ga
 
 ### A Spec Gate MCP proof of concept
 
-We are also exploring this through a **Spec Gate MCP proof of concept**. MCP (Model Context Protocol) is a standard way for AI assistants to query tools and structured data. Because the Spec Gate model is stored as structured YAML, the same source can answer each role at the right level of detail.
+We are also exploring this through a **Spec Gate MCP proof of concept**. MCP (Model Context Protocol) is a standard way for AI assistants to query tools and structured data. Because Spec Gate holds rules and the evidence citing them in a structured catalog, the same source can answer each role at the right level of detail.
 
 For coding agents, this opens a new possibility:
 
@@ -235,7 +239,7 @@ Risk-based Quality Gates answer one question: **How critical is this behaviour?*
 
 **Crystal Ball**, our internal focused-testing approach, answers another: **What could this particular change affect?**
 
-We use it today to identify the functional areas or sub-areas touched by a change and trigger the relevant hermetic tests on demand. This gives us deeper regression confidence without forcing the whole hermetic suite into every CI run.
+We use it today to map the code a pull request changes to the functional areas and hermetic tests it can reach, and to run only that selection. This gives us deeper regression confidence without forcing the whole hermetic suite into every CI run.
 
 Spec-driven traceability can take that model further. Today, focused testing starts from **the code that changed**. Longer term, we want to connect:
 
@@ -278,9 +282,9 @@ Generating code, tests or candidate rules is becoming cheap. The hard work remai
 
 **2. Specifications pay off before the first test runs.**
 
-Reviewing behavioural rules has already exposed contradictions between documentation and implementation, assumptions nobody was sure about anymore, and behaviours that required an explicit Product decision. For example, in one authentication area we uncovered an unresolved question around token lifetime: should a refresh token remain valid for six months, or expire after 30 days?
+Reviewing behavioural rules has already exposed contradictions between documentation and implementation, assumptions nobody was sure about anymore, and behaviours that required an explicit Product decision. For example, in one authentication area we uncovered an unresolved product decision around refresh token lifetime.
 
-The code could implement either answer. The valuable part was discovering that the product decision itself needed to be made explicit.
+The code could support whichever lifetime we chose. The valuable part was discovering that the product decision itself needed to be made explicit.
 
 **3. More automation does not mean more confidence.**
 
