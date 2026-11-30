@@ -77,6 +77,8 @@ AI can distort that model surprisingly quickly. If generating a browser test tak
 
 Hermetic tests are browser tests that run against an isolated copy of the application with external services controlled or faked. They give us realistic workflow coverage without depending on a full shared environment. The risk is obvious: if every new automated test is simply added to the default CI path, the test pyramid can start looking more like an hourglass — lots of tests close to the code, lots of browser automation at the top, and insufficient thought about where each behaviour really needs to be proven.
 
+![The classic test pyramid next to an hourglass shape: AI makes browser tests cheap, so they pile up at the top, and the cost moves to execution time, maintenance, test data, flaky signals and slower feedback.](test-pyramid-vs-ai-hourglass.webp)
+
 **The cost has not disappeared. We have simply moved it.**
 
 It appears later as execution time, maintenance, test data complexity, flaky signals and slower feedback. That led us to a principle we now use when choosing the level of automation:
@@ -112,6 +114,8 @@ That is very different from proving that the product behaves as intended. The di
 rather than:
 
 **implementation → generated test → implementation validated**
+
+![Two flows side by side. Left: an agent reads buggy code, generates a test, and the test passes, so the bug ships. Right: a product promise becomes a scenario, then an implementation-aware test, which fails against the buggy implementation and exposes the bug.](test-from-code-vs-promise.webp)
 
 What the product should do must exist independently from both the code and the test. That realisation is why Spec-Driven Development has become central to our work.
 
