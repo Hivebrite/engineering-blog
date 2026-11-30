@@ -182,6 +182,8 @@ Delivery, however, is rarely binary. A behaviour may be decided but not fully im
 
 This allows ownership and proof to remain distributed without losing traceability.
 
+![A product rule with a stable identifier, cited by a request test, a browser test and a unit test. The Spec Gate CI check reports each required rule as proven, pending with a date and reason, left to another project, or failing when no evidence exists.](spec-gate-promise-to-evidence.webp)
+
 ## Making product intent queryable
 
 Spec Gate is not designed only for CI. Its most valuable property is that different people can use the same behavioural model to answer different questions:
@@ -248,6 +250,8 @@ We use it today to map the code a pull request changes to the functional areas a
 Spec-driven traceability can take that model further. Today, focused testing starts from **the code that changed**. Longer term, we want to connect:
 
 **changed code → impacted product rules → evidence that proves those rules**
+
+![Today, Crystal Ball maps changed code through a coverage map to the hermetic tests that ran that code. Longer term, Spec Gate would map changed code to the impacted product rules, then to the evidence that proves them, so test selection becomes explainable.](prove-what-changed.webp)
 
 At that point, test selection becomes more than a performance optimisation. It becomes explainable. Instead of saying:
 
