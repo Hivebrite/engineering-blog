@@ -1,7 +1,7 @@
 +++
 author = "marclederoff"
 title = "How Hivebrite Makes Quality Visible at Scale (Part 2)"
-date = "2026-11-16"
+date = "2026-12-01"
 description = "A year of AI-assisted Quality Engineering at Hivebrite: what worked, what broke, and why we now write down the product's promises before we write the tests."
 tags = [
     "QA", "automation", "AI", "engineering practices", "spec-driven development"
@@ -21,7 +21,7 @@ thumbnail = "/img/thumbs/hivebrite.webp"
 
 ## TL;DR
 
-AI made code and tests much cheaper to produce at Hivebrite. In the last quarter alone, we added **1,249 new hermetic Playwright tests**. A curated suite of roughly **190 browser tests** runs systematically through our CI/CD Quality Gates, while the broader hermetic pool is available when a change makes it relevant.
+AI made code and tests much cheaper to produce at Hivebrite. In the last quarter alone, we added **more than 1,200 new Playwright tests**. A curated suite of roughly **190 browser tests** runs systematically through our CI/CD Quality Gates, while the rest are available when a change makes them relevant.
 
 But more automation did not automatically mean more confidence. We even saw an AI-generated test pass while validating the wrong product behaviour.
 
@@ -73,9 +73,9 @@ Making that rubric explicit matters. An automated reviewer that treats every obs
 
 For years, the software testing industry has talked about the test pyramid: many fast tests at the bottom, fewer integration tests in the middle, and a relatively small number of expensive end-to-end tests at the top.
 
-AI can distort that model surprisingly quickly. If generating a browser test takes minutes instead of hours, the temptation is to generate another one, and another. Over the last quarter, this capability helped us add **1,249 hermetic Playwright tests**, which forced us to decide where each one belongs.
+AI can distort that model surprisingly quickly. If generating a browser test takes minutes instead of hours, the temptation is to generate another one, and another. Over the last quarter, this capability helped us add **more than 1,200 Playwright tests**, which forced us to decide where each one belongs.
 
-Hermetic tests are browser tests that run against an isolated copy of the application with external services controlled or faked. They give us realistic workflow coverage without depending on a full shared environment. The risk is obvious: if every new automated test is simply added to the default CI path, the test pyramid can start looking more like an hourglass — lots of tests close to the code, lots of browser automation at the top, and insufficient thought about where each behaviour really needs to be proven.
+Most of these tests run against an isolated copy of the application, with external services controlled or faked. That gives us realistic workflow coverage without depending on a full shared environment. The risk is obvious: if every new automated test is simply added to the default CI path, the test pyramid can start looking more like an hourglass — lots of tests close to the code, lots of browser automation at the top, and insufficient thought about where each behaviour really needs to be proven.
 
 ![The classic test pyramid next to an hourglass shape: AI makes browser tests cheap, so they pile up at the top, and the cost moves to execution time, maintenance, test data, flaky signals and slower feedback.](test-pyramid-vs-ai-hourglass.webp)
 
@@ -87,17 +87,17 @@ It appears later as execution time, maintenance, test data complexity, flaky sig
 
 It also reinforced a principle already present in our first article: **automation should follow risk, not volume.**
 
-Roughly **190 browser tests** currently form the curated suite that runs systematically through our CI/CD Quality Gates. Those tests and the broader hermetic suite use the same underlying automation technology. The difference is **when and why we execute them**.
+Roughly **190 browser tests** currently form the curated suite that runs systematically through our CI/CD Quality Gates. Those tests and the broader pool use the same underlying automation technology. The difference is **when and why we execute them**.
 
 Our Quality Gates run at different stages of delivery. The tests that continuously protect those gates are deliberately selected according to the criticality of their functional area or sub-area. Tests covering our most critical functional areas can be promoted into our `@core` suite, which runs on our QA environment just before each daily deployment to confirm we are safe to deploy.
 
-The rest of the hermetic tests remain available as a much larger pool of evidence. Putting everything into the default CI path would simply move the bottleneck: tests would become cheap to create, while every push became expensive to validate.
+The rest of our Playwright tests remain available as a much larger pool of evidence. Putting everything into the default CI path would simply move the bottleneck: tests would become cheap to create, while every push became expensive to validate.
 
 But execution cost was not the only problem created by easier automation. A more fundamental issue appeared when we looked at how AI-generated tests decide what the expected behaviour should be.
 
 ## When a green test proves the bug
 
-One recent authentication example made the problem particularly clear. We asked an agent to generate a hermetic Playwright test for a logout flow. The agent inspected the existing implementation, understood how logout currently behaved, and wrote a coherent test around it.
+One recent authentication example made the problem particularly clear. We asked an agent to generate a Playwright test for a logout flow. The agent inspected the existing implementation, understood how logout currently behaved, and wrote a coherent test around it.
 
 The test passed.
 
@@ -245,13 +245,13 @@ Risk-based Quality Gates answer one question: **How critical is this behaviour?*
 
 **Crystal Ball**, our internal focused-testing approach, answers another: **What could this particular change affect?**
 
-We use it today to map the code a pull request changes to the functional areas and hermetic tests it can reach, and to run only that selection. This gives us deeper regression confidence without forcing the whole hermetic suite into every CI run.
+We use it today to map the code a pull request changes to the functional areas and browser tests it can reach, and to run only that selection. This gives us deeper regression confidence without forcing the whole suite into every CI run.
 
 Spec-driven traceability can take that model further. Today, focused testing starts from **the code that changed**. Longer term, we want to connect:
 
 **changed code → impacted product rules → evidence that proves those rules**
 
-![Today, Crystal Ball maps changed code through a coverage map to the hermetic tests that ran that code. Longer term, Spec Gate would map changed code to the impacted product rules, then to the evidence that proves them, so test selection becomes explainable.](prove-what-changed.webp)
+![Today, Crystal Ball maps changed code through a coverage map to the browser tests that ran that code. Longer term, Spec Gate would map changed code to the impacted product rules, then to the evidence that proves them, so test selection becomes explainable.](prove-what-changed.webp)
 
 At that point, test selection becomes more than a performance optimisation. It becomes explainable. Instead of saying:
 
